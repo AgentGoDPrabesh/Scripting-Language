@@ -1,0 +1,98 @@
+import { Phone, Linkedin, Youtube, Github, Music, Instagram, Mail } from 'lucide-react';
+
+const Contact = () => {
+  const socialLinks = [
+    {
+      icon: <Linkedin className="w-8 h-8" />,
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/prabesh-khadka-094875311/',
+      color: 'text-blue-600'
+    },
+    {
+      icon: <Youtube className="w-8 h-8" />,
+      label: 'YouTube',
+      url: 'https://www.youtube.com/@AgEntGDGaming17',
+      color: 'text-red-600'
+    },
+    {
+      icon: <Github className="w-8 h-8" />,
+      label: 'GitHub',
+      url: 'https://github.com/AgentGoDPrabesh',
+      color: 'text-gray-400'
+    },
+    {
+      icon: <Music className="w-8 h-8" />,
+      label: 'TikTok',
+      url: 'https://www.tiktok.com/@itsprab3sh.k',
+      color: 'text-pink-500'
+    },
+    {
+      icon: <Instagram className="w-8 h-8" />,
+      label: 'Instagram',
+      url: 'https://www.instagram.com/its_prab3sh.k/?hl=en',
+      color: 'text-pink-500'
+    },
+    {
+      icon: <Mail className="w-8 h-8" />,
+      label: 'Email',
+      url: 'mailto:gurukule18@gmail.com',
+      color: 'text-gray-400'
+    }
+  ];
+
+  return (
+    <section id="contact" className="min-h-screen py-20 relative">
+      {/* Teal accent dot */}
+      <div className="absolute top-20 left-20 w-6 h-6 bg-portfolio-accent rounded-full animate-pulse-glow"></div>
+
+      <div className="max-w-6xl mx-auto px-8">
+        <div className="flex flex-col lg:flex-row items-start gap-16">
+          <div className="lg:w-1/2">
+            <div className="mb-8">
+              <Phone className="w-12 h-12 text-portfolio-text mb-4" />
+              <h2 className="text-[4rem] md:text-[6rem] font-bold text-portfolio-text leading-none tracking-wide">
+                CONTACT<br />ME
+              </h2>
+            </div>
+          </div>
+
+          <div className="lg:w-1/2 space-y-8">
+            {socialLinks.map((link, index) => (
+              <a
+                key={index}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-6 p-6 bg-portfolio-card rounded-2xl shadow-card hover:shadow-glow transition-all duration-300 hover:scale-105 group"
+              >
+                <div className={`${link.color} group-hover:animate-pulse-glow transition-all duration-300`}>
+                  {link.icon}
+                </div>
+                <div className="flex-1">
+                  <p className="text-portfolio-text text-lg font-medium mb-1">
+                    {link.label}
+                  </p>
+                  <p className="text-portfolio-muted text-sm truncate">
+                    {link.url.replace('https://www.', '').replace('mailto:', '')}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-20 pt-12 border-t border-portfolio-card text-center">
+          <p className="text-portfolio-muted mb-4">
+            Thank you for visiting my portfolio
+          </p>
+          <p className="text-portfolio-text font-medium">
+            © 2024 Prabesh Khadka. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
